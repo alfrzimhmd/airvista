@@ -333,7 +333,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           .addTo(group)
           .bindPopup(
             `
-            <div class="p-2 text-slate-950 font-sans leading-tight min-w-[180px]">
+            <div class="p-2 text-slate-950 font-sans leading-tight min-w-45">
               <strong class="text-xs font-semibold">${city.name}</strong>
               <div class="text-[10px] text-slate-400 font-mono">${city.province}</div>
               <div class="flex items-center gap-2 mt-2">
@@ -399,7 +399,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
         .addTo(group)
         .bindPopup(
           `
-          <div class="p-2 text-slate-950 font-sans leading-tight min-w-[200px]">
+          <div class="p-2 text-slate-950 font-sans leading-tight min-w-50">
             <strong class="text-sm font-semibold">${activeData.locationName}</strong>
             <div class="text-[10px] text-slate-400 font-mono">${isGpsLocation ? 'Lokasi GPS Anda' : 'Stasiun Aktif Terpilih'}</div>
             <div class="flex items-center gap-2 mt-2">
@@ -517,7 +517,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
       </div>
 
       {/* Map Box */}
-      <div className="flex-1 relative rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 shadow-lg min-h-[350px]">
+      <div className="flex-1 relative rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 shadow-lg min-h-87.5">
         <div id="pollution-map-container" ref={mapContainerRef} className="w-full h-full z-10" />
 
         {mapLayer === 'aqi' && aqiLoading && (
