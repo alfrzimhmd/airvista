@@ -16,10 +16,10 @@ export default function AboutPlatform() {
             <Sparkles size={11} /> CLEAN TECH startup
           </span>
           <h1 className="text-3xl md:text-5xl font-display font-medium tracking-tight text-white leading-tight">
-            Menghirup Masa Depan yang Lebih Bersih dengan <span className="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent font-bold">AirVista</span>
+            Menghirup Masa Depan yang Lebih Bersih dengan <span className="bg-linear-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent font-bold">AirVista</span>
           </h1>
           <p className="text-xs md:text-sm text-slate-400 leading-relaxed font-sans">
-            AirVista adalah platform monitoring kualitas udara serta analisis lingkungan realtime bertenaga kecerdasan buatan (AI) kelas dunia. Kami mengintegrasikan komputasi satelit, algoritma sains partikulat EPA, dan model generatif canggih guna menyajikan transparansi kualitas ekosistem bagi masyarakat luas demi keselamatan bersama.
+            AirVista adalah platform monitoring kualitas udara serta analisis lingkungan realtime bertenaga komputasi modern. Kami mengintegrasikan data satelit Open-Meteo, algoritma sains partikulat EPA, dan model analitik deterministik guna menyajikan transparansi kualitas ekosistem bagi masyarakat luas demi keselamatan bersama.
           </p>
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function AboutPlatform() {
           <div>
             <h3 className="text-base font-display font-bold text-slate-900 dark:text-white mb-2">Teknologi Modern</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Memadukan framework super-cepat React 19, visualisasi kartografi geospasial Leaflet, data cuaca keyless Open-Meteo, serta model penalaran transformatif dari Google Gemini AI.
+              Memadukan framework super-cepat React 19, visualisasi kartografi geospasial Leaflet, data cuaca keyless Open-Meteo, serta analisis deterministik berbasis standar EPA/WHO — tanpa ketergantungan API key eksternal.
             </p>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function AboutPlatform() {
               <span className="text-sky-500 font-bold font-mono text-sm leading-none">01.</span>
               <div>
                 <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Penyumbatan Kardiovaskular</h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed leading-normal">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                   Mikro debu PM2.5 yang dihirup masuk langsung ke pembuluh darah melalui paru-paru, memicu fluktuasi darah tinggi hingga risiko stroke vaskular jangka panjang.
                 </p>
               </div>
@@ -94,7 +94,7 @@ export default function AboutPlatform() {
               <span className="text-sky-500 font-bold font-mono text-sm leading-none">02.</span>
               <div>
                 <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Kemunduran Kognisi Anak</h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed leading-normal">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                   Riset global WHO membuktikan bahwa paparan debu bertonase timbal menghambat perkembangan sinaps saraf otak anak-anak pada masa keemasan pertumbuhan balita.
                 </p>
               </div>
@@ -104,7 +104,7 @@ export default function AboutPlatform() {
               <span className="text-sky-500 font-bold font-mono text-sm leading-none">03.</span>
               <div>
                 <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Asma Akut & ISPA</h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed leading-normal">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                   Sulphur Dioksida (SO2) dan Nitrogen Dioksida (NO2) dari asap kendaraan merangsang inflamasi saluran pernapasan memicu asma bronkial berat mendadak.
                 </p>
               </div>
@@ -114,7 +114,7 @@ export default function AboutPlatform() {
               <span className="text-sky-500 font-bold font-mono text-sm leading-none">04.</span>
               <div>
                 <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Asidifikasi Vegetasi</h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed leading-normal">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                   Deposisi asam sulfur di atmosfer memicu hujan korosif merusak jaringan stomata dedaunan di kawasan kota, mereduksi kualitas fotosintesis penyuplai oksigen.
                 </p>
               </div>
