@@ -17,22 +17,26 @@ import {
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  onCollapseChange?: (collapsed: boolean) => void;
 }
 
 const COLLAPSE_KEY = 'airvista-sidebar-collapsed';
 
-export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
+export default function Sidebar({ activeTab, setActiveTab, onCollapseChange }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  // Load preferensi collapse dari localStorage
   useEffect(() => {
     try {
       const saved = localStorage.getItem(COLLAPSE_KEY);
-      if (saved === 'true') setIsCollapsed(true);
+      if (saved === 'true') {
+        setIsCollapsed(true);
+        onCollapseChange?.(true);
+      }
     } catch {
       // ignore
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const toggleSidebar = () => setIsOpen(!isOpen);
@@ -45,6 +49,7 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       } catch {
         // ignore
       }
+      onCollapseChange?.(next);
       return next;
     });
   };
@@ -61,35 +66,33 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
 
   return (
     <>
-      {/* ============================================================ */}
       {/* Mobile Top Header */}
-      {/* ============================================================ */}
-      <header className="md:hidden flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-900 sticky top-0 z-50">
-        <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-linear-to-tr from-sky-500 to-emerald-400 rounded-lg text-white">
+      <header className="md:hidden w-full flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-900 sticky top-0 z-50 safe-top">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="p-1.5 bg-linear-to-tr from-sky-500 to-emerald-400 rounded-lg text-white shrink-0">
             <Wind size={18} />
           </div>
-          <span className="font-display font-bold text-base text-slate-100">AirVista</span>
-          <span className="text-[9px] font-mono tracking-widest font-bold px-1.5 py-0.5 bg-sky-500/10 text-sky-400 rounded-full border border-sky-400/20">
+          <span className="font-display font-bold text-base text-slate-100 truncate">
+            AirVista
+          </span>
+          <span className="hidden xs:inline text-[9px] font-mono tracking-widest font-bold px-1.5 py-0.5 bg-sky-500/10 text-sky-400 rounded-full border border-sky-400/20 shrink-0">
             Clean Air
           </span>
         </div>
         <button
           id="mobile-menu-toggle"
           onClick={toggleSidebar}
-          className="p-2 text-slate-300 hover:text-slate-100 hover:bg-slate-900 rounded-lg transition-all active:scale-95"
+          className="p-3 -mr-1 text-slate-300 hover:text-slate-100 hover:bg-slate-900 rounded-xl transition-all active:scale-95 shrink-0"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </header>
 
-      {/* ============================================================ */}
-      {/* Desktop Sidebar (collapsible) */}
-      {/* ============================================================ */}
+      {/* Desktop Sidebar — fixed, tidak ikut scroll */}
       <aside
-        className={`hidden md:flex flex-col h-screen bg-slate-950 border-r border-slate-900 sticky top-0 shrink-0 z-40 transition-all duration-300 ease-in-out ${
+        className={`hidden md:flex md:flex-col fixed left-0 top-0 bottom-0 z-40 bg-slate-950 border-r border-slate-900 transition-all duration-300 ease-in-out ${
           isCollapsed ? 'w-16 p-3' : 'w-64 p-6'
         }`}
       >
@@ -114,7 +117,7 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
           )}
         </div>
 
-        {/* Collapse Toggle Button */}
+        {/* Collapse Toggle */}
         <button
           id="sidebar-collapse-toggle"
           onClick={toggleCollapse}
@@ -206,9 +209,7 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
         </div>
       </aside>
 
-      {/* ============================================================ */}
       {/* Mobile Drawer Overlay */}
-      {/* ============================================================ */}
       <div
         onClick={toggleSidebar}
         className={`fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
@@ -217,15 +218,13 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
         aria-hidden="true"
       />
 
-      {/* ============================================================ */}
       {/* Mobile Drawer */}
-      {/* ============================================================ */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 bg-slate-950 p-6 flex flex-col border-r border-slate-900 shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] bg-slate-950 p-5 flex flex-col border-r border-slate-900 shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
           isOpen ? 'transform-none' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <div className="p-2 bg-linear-to-tr from-sky-500 to-emerald-400 rounded-xl text-white">
               <Wind size={20} />
@@ -233,15 +232,15 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
             <span className="font-display font-bold text-lg text-slate-100">AirVista</span>
           </div>
           <button
-            className="p-2 hover:bg-slate-900 rounded-lg text-slate-400 hover:text-slate-100 transition-colors active:scale-95"
+            className="p-3 -mr-1 hover:bg-slate-900 rounded-lg text-slate-400 hover:text-slate-100 transition-colors active:scale-95"
             onClick={toggleSidebar}
             aria-label="Close menu"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         </div>
 
-        <nav className="space-y-1.5 mb-6 flex-1">
+        <nav className="space-y-1.5 mb-4 flex-1 overflow-y-auto">
           {menuItems.map((item) => {
             const IconComponent = item.icon;
             const isActive = activeTab === item.id;
@@ -253,26 +252,26 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
                   setActiveTab(item.id);
                   setIsOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-xs transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl font-semibold text-sm transition-all ${
                   isActive
                     ? 'bg-slate-900 text-sky-400 border border-slate-800'
                     : 'text-slate-400 hover:bg-slate-900/60 hover:text-slate-200'
                 }`}
               >
                 <IconComponent
-                  size={14}
+                  size={16}
                   className={isActive ? 'text-sky-400' : 'text-slate-500'}
                 />
-                <span>{item.name}</span>
+                <span className="truncate">{item.name}</span>
                 {isActive && (
-                  <ChevronRight size={12} className="ml-auto text-sky-400" />
+                  <ChevronRight size={14} className="ml-auto text-sky-400 shrink-0" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        <div className="border-t border-slate-900 pt-6">
+        <div className="border-t border-slate-900 pt-4 safe-bottom">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-[10px] text-slate-500 font-mono font-bold uppercase">

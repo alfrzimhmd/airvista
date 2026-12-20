@@ -130,7 +130,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
       });
   }, [mapLayer, weatherCities.length]);
 
-  // Effect 4: fetch AQI hanya kota sekitar activeData
+  // Effect 4: fetch AQI
   useEffect(() => {
     if (mapLayer !== 'aqi') return;
     if (aqiLoaded) return;
@@ -171,10 +171,8 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
     }
 
     if (mapLayer === 'aqi') {
-      // === MODE AQI ===
       const currentTheme = getColorByAqi(activeData.aqi);
 
-      // Marker aktif — SELALU dirender
       const primaryIcon = L.divIcon({
         html: `
           <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%);">
@@ -212,7 +210,6 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           { closeButton: false }
         );
 
-      // Kota sekitar — pakai data batch jika ada, fallback deterministik jika tidak
       let nearbyCities: CityAqi[] = [];
 
       if (aqiCities.length > 0) {
@@ -226,8 +223,6 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
             Math.abs(c.longitude - activeData.longitude) < 4.0
         );
       } else {
-        // Fallback: derive dari INDONESIAN_CITIES dengan radius lebih lebar (8°)
-        // dan estimasi deterministik yang lebih realistis
         const fallback = INDONESIAN_CITIES.filter(
           (c) =>
             c.name !== activeData.locationName &&
@@ -236,7 +231,6 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
         ).slice(0, 20);
 
         nearbyCities = fallback.map((c) => {
-          // Spread lebih kecil: -15 sampai +15 dari activeData
           const spread = Math.round(Math.sin(c.latitude * 12) * 10 + Math.cos(c.longitude * 8) * 5);
           const estAqi = Math.max(12, activeData.aqi + spread);
           return {
@@ -292,7 +286,6 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           );
       });
     } else {
-      // === MODE CUACA ===
       if (weatherCities.length === 0) return;
 
       const nearbyCities = weatherCities.filter(
@@ -333,7 +326,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           .addTo(group)
           .bindPopup(
             `
-            <div class="p-2 text-slate-950 font-sans leading-tight min-w-45">
+            <div class="p-2 text-slate-950 font-sans leading-tight" style="min-width: 180px;">
               <strong class="text-xs font-semibold">${city.name}</strong>
               <div class="text-[10px] text-slate-400 font-mono">${city.province}</div>
               <div class="flex items-center gap-2 mt-2">
@@ -399,7 +392,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
         .addTo(group)
         .bindPopup(
           `
-          <div class="p-2 text-slate-950 font-sans leading-tight min-w-50">
+          <div class="p-2 text-slate-950 font-sans leading-tight" style="min-width: 200px;">
             <strong class="text-sm font-semibold">${activeData.locationName}</strong>
             <div class="text-[10px] text-slate-400 font-mono">${isGpsLocation ? 'Lokasi GPS Anda' : 'Stasiun Aktif Terpilih'}</div>
             <div class="flex items-center gap-2 mt-2">
@@ -459,52 +452,52 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
   };
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-100px)] max-w-7xl mx-auto p-4 md:p-6 animate-in fade-in duration-500 gap-4">
+    <div className="flex flex-col h-[calc(100dvh-140px)] md:h-[calc(100dvh-100px)] max-w-7xl mx-auto p-3 md:p-6 animate-in fade-in duration-500 gap-3 md:gap-4">
       {/* Header */}
-      <div className="flex flex-col gap-3 bg-white/50 dark:bg-slate-900/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-md">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-          <div>
-            <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Layers size={18} className="text-sky-500" /> Peta Indonesia
+      <div className="flex flex-col gap-2 md:gap-3 bg-white/50 dark:bg-slate-900/40 p-3 md:p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-md shrink-0">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 md:gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base md:text-lg font-display font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <Layers size={16} className="text-sky-500 shrink-0 md:w-4.5 md:h-4.5" /> Peta Indonesia
             </h2>
-            <p className="text-[11px] text-slate-400 font-mono uppercase mt-0.5">
-              Analisis spasial kualitas udara & cuaca terintegrasi
+            <p className="text-[10px] md:text-[11px] text-slate-400 font-mono uppercase mt-0.5">
+              Kualitas udara & cuaca terintegrasi
             </p>
           </div>
 
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl">
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl w-full sm:w-auto">
             <button
               id="map-layer-aqi"
               onClick={() => setMapLayer('aqi')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 text-[11px] md:text-xs font-semibold rounded-lg transition-all min-h-10 ${
                 mapLayer === 'aqi'
                   ? 'bg-white dark:bg-slate-900 text-sky-500 dark:text-sky-400 shadow-sm border border-slate-200/50 dark:border-slate-800/50'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
-              <Wind size={13} /> Kualitas Udara
+              <Wind size={12} /> Kualitas Udara
             </button>
             <button
               id="map-layer-weather"
               onClick={() => setMapLayer('weather')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 text-[11px] md:text-xs font-semibold rounded-lg transition-all min-h-10 ${
                 mapLayer === 'weather'
                   ? 'bg-white dark:bg-slate-900 text-sky-500 dark:text-sky-400 shadow-sm border border-slate-200/50 dark:border-slate-800/50'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
-              <CloudSun size={13} /> Cuaca
+              <CloudSun size={12} /> Cuaca
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl self-start">
+        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl self-start overflow-x-auto hide-scrollbar-mobile max-w-full">
           {(['default', 'satellite', 'terrain'] as const).map((mode) => (
             <button
               id={`map-mode-btn-${mode}`}
               key={mode}
               onClick={() => setMapMode(mode)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-all ${
+              className={`px-3 py-2 text-[11px] md:text-xs font-semibold rounded-lg capitalize transition-all shrink-0 min-h-9 ${
                 mapMode === mode
                   ? 'bg-white dark:bg-slate-900 text-sky-500 dark:text-sky-400 shadow-sm border border-slate-200/50 dark:border-slate-800/50'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -517,24 +510,23 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
       </div>
 
       {/* Map Box */}
-      <div className="flex-1 relative rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 shadow-lg min-h-87.5">
+      <div className="flex-1 relative rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 shadow-lg min-h-75">
         <div id="pollution-map-container" ref={mapContainerRef} className="w-full h-full z-10" />
 
         {mapLayer === 'aqi' && aqiLoading && (
           <div className="absolute inset-0 z-30 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3 text-slate-300">
-              <Loader2 size={32} className="animate-spin text-sky-500" />
-              <span className="text-xs font-mono">Memuat data kualitas udara Indonesia...</span>
-              <span className="text-[10px] text-slate-500">kota sekitar</span>
+            <div className="flex flex-col items-center gap-3 text-slate-300 px-4 text-center">
+              <Loader2 size={28} className="animate-spin text-sky-500" />
+              <span className="text-[11px] md:text-xs font-mono">Memuat data kualitas udara...</span>
             </div>
           </div>
         )}
 
         {mapLayer === 'weather' && weatherLoading && (
           <div className="absolute inset-0 z-30 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3 text-slate-300">
-              <Loader2 size={32} className="animate-spin text-sky-500" />
-              <span className="text-xs font-mono">Memuat data cuaca seluruh Indonesia...</span>
+            <div className="flex flex-col items-center gap-3 text-slate-300 px-4 text-center">
+              <Loader2 size={28} className="animate-spin text-sky-500" />
+              <span className="text-[11px] md:text-xs font-mono">Memuat data cuaca Indonesia...</span>
               <span className="text-[10px] text-slate-500">~{INDONESIAN_CITIES.length} kota</span>
             </div>
           </div>
@@ -542,7 +534,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
 
         {mapLayer === 'aqi' && aqiError && (
           <div className="absolute inset-0 z-30 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3 text-slate-300">
+            <div className="flex flex-col items-center gap-3 text-slate-300 px-4 text-center">
               <span className="text-sm">{aqiError}</span>
               <button
                 onClick={() => {
@@ -550,7 +542,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
                   setAqiCities([]);
                   setAqiLoaded(false);
                 }}
-                className="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-semibold transition-colors min-h-10"
               >
                 Coba Lagi
               </button>
@@ -560,14 +552,14 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
 
         {mapLayer === 'weather' && weatherError && (
           <div className="absolute inset-0 z-30 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3 text-slate-300">
+            <div className="flex flex-col items-center gap-3 text-slate-300 px-4 text-center">
               <span className="text-sm">{weatherError}</span>
               <button
                 onClick={() => {
                   setWeatherError(null);
                   setWeatherCities([]);
                 }}
-                className="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-semibold transition-colors min-h-10"
               >
                 Coba Lagi
               </button>
@@ -575,12 +567,12 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           </div>
         )}
 
-        {/* Zoom + Fly to active */}
-        <div className="absolute top-4 right-4 z-20 flex flex-col gap-2">
+        {/* Zoom + Fly */}
+        <div className="absolute top-3 right-3 md:top-4 md:right-4 z-20 flex flex-col gap-2">
           <button
             id="map-zoom-in"
             onClick={() => triggerZoom('in')}
-            className="p-2.5 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl text-slate-700 dark:text-slate-300 shadow-md transition-all active:scale-95"
+            className="p-2.5 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl text-slate-700 dark:text-slate-300 shadow-md transition-all active:scale-95 min-h-11 min-w-11 flex items-center justify-center"
             aria-label="Zoom in"
           >
             <ZoomIn size={16} />
@@ -588,7 +580,7 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
           <button
             id="map-zoom-out"
             onClick={() => triggerZoom('out')}
-            className="p-2.5 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl text-slate-700 dark:text-slate-300 shadow-md transition-all active:scale-95"
+            className="p-2.5 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl text-slate-700 dark:text-slate-300 shadow-md transition-all active:scale-95 min-h-11 min-w-11 flex items-center justify-center"
             aria-label="Zoom out"
           >
             <ZoomOut size={16} />
@@ -597,68 +589,60 @@ export default function AirQualityMap({ activeData, onLocationChange }: AirQuali
             id="map-fly-to-active"
             onClick={flyToActive}
             title="Kembali ke lokasi aktif"
-            className="p-2.5 bg-sky-500 hover:bg-sky-600 border border-sky-600/60 rounded-xl text-white shadow-md transition-all active:scale-95"
+            className="p-2.5 bg-sky-500 hover:bg-sky-600 border border-sky-600/60 rounded-xl text-white shadow-md transition-all active:scale-95 min-h-11 min-w-11 flex items-center justify-center"
             aria-label="Kembali ke lokasi aktif"
           >
             <Navigation size={16} className="rotate-45" />
           </button>
         </div>
 
-        {/* Legend */}
-        <div className="absolute bottom-4 left-4 right-4 sm:right-auto z-20 p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-2xl text-slate-300 shadow-lg max-w-full sm:max-w-xs text-xs space-y-2">
+        {/* Legend — compact di mobile */}
+        <div className="absolute bottom-3 left-3 right-3 sm:right-auto z-20 p-2.5 sm:p-3 md:p-4 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-xl md:rounded-2xl text-slate-300 shadow-lg max-w-full sm:max-w-65 text-[10px] md:text-xs space-y-1.5">
           {mapLayer === 'aqi' ? (
             <>
-              <span className="text-[10px] font-mono tracking-wider font-bold text-slate-400 uppercase flex items-center gap-1.5">
-                <Sparkles size={11} className="text-sky-400" /> LEGENDA INDEKS AQI
+              <span className="text-[9px] md:text-[10px] font-mono tracking-wider font-bold text-slate-400 uppercase flex items-center gap-1.5">
+                <Sparkles size={10} className="text-sky-400" /> LEGENDA AQI
               </span>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-sans">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                  <span>0 - 50 Baik</span>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="truncate">0-50 Baik</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
-                  <span>51 - 100 Sedang</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-sky-500 shrink-0" />
+                  <span className="truncate">51-100 Sedang</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                  <span>101 - 150 Tidak Sehat</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                  <span className="truncate">101-150</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span>151 - 200 Sangat Buruk</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                  <span className="truncate">151-200</span>
                 </div>
               </div>
             </>
           ) : (
             <>
-              <span className="text-[10px] font-mono tracking-wider font-bold text-slate-400 uppercase flex items-center gap-1.5">
-                <CloudSun size={11} className="text-sky-400" /> LEGENDA CUACA
+              <span className="text-[9px] md:text-[10px] font-mono tracking-wider font-bold text-slate-400 uppercase flex items-center gap-1.5">
+                <CloudSun size={10} className="text-sky-400" /> LEGENDA CUACA
               </span>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-sans">
-                <div className="flex items-center gap-2">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <div className="flex items-center gap-1.5">
                   <span className="text-sm">☀️</span>
-                  <span>Cerah</span>
+                  <span className="truncate">Cerah</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="text-sm">⛅</span>
-                  <span>Berawan</span>
+                  <span className="truncate">Berawan</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="text-sm">🌧️</span>
-                  <span>Hujan</span>
+                  <span className="truncate">Hujan</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="text-sm">⛈️</span>
-                  <span>Badai</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm">🌫️</span>
-                  <span>Kabut</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm">🌦️</span>
-                  <span>Gerimis</span>
+                  <span className="truncate">Badai</span>
                 </div>
               </div>
             </>

@@ -2,9 +2,45 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AirVista — Platform monitoring kualitas udara realtime Indonesia bertenaga Open-Meteo." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>AirVista — Clean Air Engine</title>
+
+    <!-- Basic SEO -->
+    <meta
+      name="description"
+      content="AirVista adalah platform monitoring kualitas udara & cuaca Indonesia realtime bertenaga Open-Meteo. AQI, prakiraan cuaca, peta spasial, dan kalkulator risiko kesehatan — tanpa API key, 100% statis."
+    />
     <meta name="theme-color" content="#0f172a" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="AirVista — Clean Air Engine" />
+    <meta
+      property="og:description"
+      content="Monitoring kualitas udara & cuaca Indonesia realtime. AQI, prakiraan cuaca, peta spasial, dan kalkulator risiko kesehatan."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://airvista.pages.dev/" />
+    <meta property="og:site_name" content="AirVista" />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://airvista.pages.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AirVista — Platform Monitoring Kualitas Udara & Cuaca Indonesia"
+    />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AirVista — Clean Air Engine" />
+    <meta
+      name="twitter:description"
+      content="Monitoring kualitas udara & cuaca Indonesia realtime. AQI, prakiraan cuaca, peta spasial, dan kalkulator risiko kesehatan."
+    />
+    <meta name="twitter:image" content="https://airvista.pages.dev/og-image.png" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/airvista.png" />
@@ -12,8 +48,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/airvista.png" />
     <link rel="shortcut icon" href="/assets/images/airvista.png" />
 
-    <title>AirVista — Clean Air Engine</title>
+    <!-- Fonts: preconnect untuk performa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

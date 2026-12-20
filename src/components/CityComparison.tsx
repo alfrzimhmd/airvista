@@ -27,7 +27,6 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Effect 1: fetch initial second city sekali saat mount
   useEffect(() => {
     if (comparedCities.length > 0) return;
 
@@ -49,7 +48,6 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Effect 2: sinkronkan activeData ke list
   useEffect(() => {
     setComparedCities((prev) =>
       prev.map((c) => (c.locationName === activeData.locationName ? activeData : c))
@@ -59,7 +57,7 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
   const handleAddCity = useCallback(
     async (name: string, lat: number, lng: number) => {
       if (comparedCities.some((c) => c.locationName.toLowerCase() === name.toLowerCase())) {
-        setErrorMsg(`"${name}" sudah terdaftar dalam modul komparatif.`);
+        setErrorMsg(`"${name}" sudah terdaftar.`);
         setTimeout(() => setErrorMsg(null), 4000);
         return;
       }
@@ -115,9 +113,8 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
   const chartData = comparedCities.map((city) => ({
     name: city.locationName,
     'Indeks AQI': city.aqi,
-    'PM2.5 (µg/m³)': Math.round(city.components.pm2_5),
-    'PM10 (µg/m³)': Math.round(city.components.pm10),
-    'Skor Udara': city.airVistaScore,
+    'PM2.5': Math.round(city.components.pm2_5),
+    'PM10': Math.round(city.components.pm10),
   }));
 
   const sortedByAqi = [...comparedCities].sort((a, b) => a.aqi - b.aqi);
@@ -125,93 +122,97 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
   const mostPolluted = sortedByAqi[sortedByAqi.length - 1];
 
   return (
-    <div id="airvista-comparison-panel" className="space-y-6 max-w-7xl mx-auto p-4 md:p-8 animate-in fade-in duration-500 text-slate-100">
-      <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 bg-slate-900/45 p-6 rounded-3xl border border-slate-900/80 backdrop-blur-md">
-        <div className="space-y-1">
+    <div id="airvista-comparison-panel" className="space-y-4 md:space-y-6 max-w-7xl mx-auto p-3 md:p-6 lg:p-8 animate-in fade-in duration-500 text-slate-100">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-3 md:gap-4 bg-slate-900/45 p-4 md:p-6 rounded-2xl md:rounded-3xl border border-slate-900/80 backdrop-blur-md">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="p-1 px-2.5 bg-sky-500/10 text-sky-400 text-[10px] font-mono font-bold tracking-widest rounded-full border border-sky-500/20 uppercase">
-              MODUL MULTI-WILAYAH
+            <span className="p-1 px-2 md:px-2.5 bg-sky-500/10 text-sky-400 text-[9px] md:text-[10px] font-mono font-bold tracking-widest rounded-full border border-sky-500/20 uppercase">
+              MULTI-WILAYAH
             </span>
           </div>
-          <h2 className="text-xl md:text-2xl font-display font-bold text-slate-100 flex items-center gap-2">
-            <Scale size={24} className="text-sky-400 shrink-0" /> Komparasi Spasial & Fisika Partikulat
+          <h2 className="text-lg md:text-2xl font-display font-bold text-slate-100 flex items-start sm:items-center gap-2">
+            <Scale size={20} className="text-sky-400 shrink-0 mt-0.5 sm:mt-0 md:w-6 md:h-6" />
+            <span>Komparasi Spasial & Fisika Partikulat</span>
           </h2>
-          <p className="text-xs text-slate-400 font-sans leading-relaxed">
-            Metode audit kualitas udara realtime komparatif antar-wilayah Indonesia secara presisi didukung asupan data Open-Meteo.
+          <p className="text-[11px] md:text-xs text-slate-400 font-sans leading-relaxed">
+            Audit kualitas udara realtime komparatif antar-wilayah Indonesia.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <button
             id="btn-clear-comparison-canvas"
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-xl text-xs font-semibold text-slate-300 transition-colors"
+            className="flex items-center gap-1.5 px-3 md:px-4 py-2 md:py-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-xl text-[11px] md:text-xs font-semibold text-slate-300 transition-colors min-h-10"
           >
-            <RotateCcw size={13} /> Reset Komparasi
+            <RotateCcw size={13} /> Reset
           </button>
         </div>
       </div>
 
-      <div className="bg-slate-950 border border-slate-900 p-6 rounded-3xl space-y-4">
+      {/* Search panel */}
+      <div className="bg-slate-950 border border-slate-900 p-4 md:p-6 rounded-2xl md:rounded-3xl space-y-3 md:space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold font-display text-slate-200 flex items-center gap-2">
-            <Plus size={16} className="text-sky-400" /> Tambahkan Wilayah Baru
+          <h3 className="text-xs md:text-sm font-semibold font-display text-slate-200 flex items-center gap-2">
+            <Plus size={14} className="text-sky-400 md:w-4 md:h-4" /> Tambahkan Wilayah Baru
           </h3>
-          <p className="text-xs text-slate-500">
-            Ketik dan pilih stasiun mana saja di Indonesia (kota, kabupaten, kecamatan) untuk dimasukkan ke panel analisis interaktif.
+          <p className="text-[10px] md:text-xs text-slate-500">
+            Ketik nama kota, kabupaten, atau kecamatan di Indonesia.
           </p>
         </div>
         <div className="max-w-xl">
           <IndonesiaSearchCombobox
             onSelect={handleAddCity}
-            placeholder="Cari Kota / Kabupaten / Kecamatan (cth: Garut, Banyuwangi, Batang)..."
+            placeholder="Cari kota/kabupaten..."
           />
         </div>
         {errorMsg && (
-          <div className="flex items-center gap-2 text-xs bg-rose-500/10 border border-rose-500/20 text-rose-400 p-3 rounded-lg animate-pulse">
-            <AlertCircle size={14} />
+          <div className="flex items-center gap-2 text-[11px] md:text-xs bg-rose-500/10 border border-rose-500/20 text-rose-400 p-2.5 md:p-3 rounded-lg animate-pulse">
+            <AlertCircle size={13} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
       </div>
 
       {loading && (
-        <div className="p-8 text-center text-xs text-slate-400 italic font-mono flex items-center justify-center gap-3 bg-slate-900/30 rounded-2xl border border-slate-900/50">
-          <Loader2 className="animate-spin text-sky-400" size={18} /> Menyinkronkan sensor atmosfer daerah terpilih...
+        <div className="p-4 md:p-8 text-center text-[11px] md:text-xs text-slate-400 italic font-mono flex items-center justify-center gap-3 bg-slate-900/30 rounded-2xl border border-slate-900/50">
+          <Loader2 className="animate-spin text-sky-400" size={16} /> Menyinkronkan sensor...
         </div>
       )}
 
       {comparedCities.length === 0 ? (
-        <div className="py-20 text-center bg-slate-950/40 border-2 border-dashed border-slate-900 rounded-3xl p-8 max-w-lg mx-auto flex flex-col items-center gap-3">
-          <Scale className="text-slate-700 animate-pulse" size={48} />
-          <h3 className="text-base font-display font-bold text-slate-300">Daftar Komparator Kosong</h3>
-          <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
-            Gunakan kotak pencarian di atas untuk menambahkan wilayah, kota, dan kabupaten seluruh Nusantara ke dalam grid analisis premium.
+        <div className="py-12 md:py-20 text-center bg-slate-950/40 border-2 border-dashed border-slate-900 rounded-2xl md:rounded-3xl p-6 md:p-8 max-w-lg mx-auto flex flex-col items-center gap-3">
+          <Scale className="text-slate-700 animate-pulse" size={40} />
+          <h3 className="text-sm md:text-base font-display font-bold text-slate-300">Daftar Komparator Kosong</h3>
+          <p className="text-[11px] md:text-xs text-slate-500 leading-relaxed max-w-xs">
+            Gunakan kotak pencarian di atas untuk menambahkan wilayah.
           </p>
         </div>
       ) : (
-        <div className="space-y-6">
-          <div className="bg-slate-950 border border-slate-900 p-6 rounded-3xl space-y-4">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-2 border-b border-slate-900">
-              <div className="space-y-0.5">
-                <span className="text-[9px] font-mono font-bold text-sky-400 tracking-wider">
-                  VISUALISASI PERBANDINGAN AQI & PM2.5
+        <div className="space-y-4 md:space-y-6">
+          {/* Chart */}
+          <div className="bg-slate-950 border border-slate-900 p-4 md:p-6 rounded-2xl md:rounded-3xl space-y-3 md:space-y-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 md:gap-3 pb-2 border-b border-slate-900">
+              <div className="space-y-0.5 min-w-0">
+                <span className="text-[9px] md:text-[10px] font-mono font-bold text-sky-400 tracking-wider">
+                  VISUALISASI AQI & PM2.5
                 </span>
-                <h4 className="text-sm font-semibold font-display text-slate-200">
+                <h4 className="text-xs md:text-sm font-semibold font-display text-slate-200">
                   Grafik Indeks Polusi Antar Wilayah
                 </h4>
               </div>
-              <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 text-[10px] font-mono text-slate-400 font-semibold">
-                <span className="w-3 h-3 bg-sky-500 rounded-sm"></span> AQI US EPA
-                <span className="w-3 h-3 bg-teal-500 rounded-sm ml-2"></span> PM2.5 (µg/m³)
-                <span className="w-3 h-3 bg-violet-500 rounded-sm ml-2"></span> PM10 (µg/m³)
+              <div className="flex flex-wrap items-center gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 text-[9px] md:text-[10px] font-mono text-slate-400 font-semibold">
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-sky-500 rounded-sm"></span> AQI</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-teal-500 rounded-sm"></span> PM2.5</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-violet-500 rounded-sm"></span> PM10</span>
               </div>
             </div>
-            <div className="h-72 w-full pt-4">
+            <div className="h-56 sm:h-64 md:h-72 w-full pt-2 md:pt-4">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <BarChart data={chartData} margin={{ top: 10, right: 8, left: -24, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
+                  <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} tickLine={false} interval={0} angle={-15} textAnchor="end" height={50} />
+                  <YAxis stroke="#94a3b8" fontSize={10} tickLine={false} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#090d16',
@@ -236,49 +237,46 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                       />
                     ))}
                   </Bar>
-                  <Bar dataKey="PM2.5 (µg/m³)" fill="#14b8a6" radius={[5, 5, 0, 0]} />
-                  <Bar dataKey="PM10 (µg/m³)" fill="#8b5cf6" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="PM2.5" fill="#14b8a6" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="PM10" fill="#8b5cf6" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-[10px] text-slate-500 text-center font-mono">
-              *Angka indeks AQI lebih rendah melambangkan partikulat bersih, sedangkan PM2.5 menunjukkan akumulasi partikel halus per meter kubik.
+            <p className="text-[9px] md:text-[10px] text-slate-500 text-center font-mono">
+              *AQI lebih rendah = lebih bersih. PM2.5 = partikel halus per m³.
             </p>
           </div>
 
+          {/* Differential banner */}
           {comparedCities.length > 1 && (
-            <div className="bg-linear-to-r from-sky-500/10 via-slate-950 to-emerald-500/10 border border-sky-500/15 p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-500/15">
-                  <Award size={20} className="animate-bounce" />
+            <div className="bg-linear-to-r from-sky-500/10 via-slate-950 to-emerald-500/10 border border-sky-500/15 p-4 md:p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
+              <div className="flex items-start md:items-center gap-3 min-w-0">
+                <div className="p-2 md:p-2.5 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-500/15 shrink-0">
+                  <Award size={18} className="animate-bounce md:w-5 md:h-5" />
                 </div>
-                <div>
-                  <h4 className="text-xs font-mono font-bold text-sky-400 tracking-wider uppercase">
+                <div className="min-w-0">
+                  <h4 className="text-[10px] md:text-xs font-mono font-bold text-sky-400 tracking-wider uppercase">
                     Analisis AQI Diferensial
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed mt-0.5">
-                    <strong>{cleanest.locationName}</strong> merupakan titik terbersih dengan indeks AQI{' '}
-                    <strong>
-                      {cleanest.aqi} ({cleanest.status})
-                    </strong>
-                    , yaitu sekitar{' '}
+                  <p className="text-[11px] md:text-xs text-slate-300 leading-relaxed mt-0.5">
+                    <strong>{cleanest.locationName}</strong> terbersih dengan AQI{' '}
+                    <strong>{cleanest.aqi}</strong>, sekitar{' '}
                     <strong className="text-emerald-400">
                       {Math.round(((mostPolluted.aqi - cleanest.aqi) / (mostPolluted.aqi || 1)) * 100)}% lebih aman
                     </strong>{' '}
-                    dari wilayah terpolusi aktif <strong>{mostPolluted.locationName}</strong> (
-                    {mostPolluted.aqi} AQI).
+                    dari <strong>{mostPolluted.locationName}</strong> ({mostPolluted.aqi}).
                   </p>
                 </div>
               </div>
-              <div className="text-[10px] bg-slate-900 border border-slate-800 p-2.5 rounded-xl font-mono text-slate-400 space-y-0.5 shrink-0 w-full md:w-auto text-center md:text-left">
-                <div>
-                  Cleanest :{' '}
+              <div className="text-[9px] md:text-[10px] bg-slate-900 border border-slate-800 p-2 md:p-2.5 rounded-xl font-mono text-slate-400 space-y-0.5 shrink-0 w-full md:w-auto">
+                <div className="flex justify-between md:block gap-2">
+                  <span>Cleanest :</span>{' '}
                   <span className="text-emerald-400 font-bold">
                     {cleanest.locationName} ({cleanest.aqi})
                   </span>
                 </div>
-                <div>
-                  Polluted :{' '}
+                <div className="flex justify-between md:block gap-2">
+                  <span>Polluted :</span>{' '}
                   <span className="text-rose-500 font-bold">
                     {mostPolluted.locationName} ({mostPolluted.aqi})
                   </span>
@@ -287,7 +285,8 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {comparedCities.map((city, idx) => {
               const styles = getStatusBadgeStyles(city.status);
               const isFirst = idx === 0;
@@ -296,74 +295,74 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                 <div
                   id={`compared-card-${city.locationName.replace(/\s+/g, '-')}`}
                   key={city.locationName}
-                  className="bg-slate-950 border border-slate-900 hover:border-slate-800 p-5 rounded-3xl transition-all duration-300 relative select-none flex flex-col justify-between"
+                  className="bg-slate-950 border border-slate-900 hover:border-slate-800 p-4 md:p-5 rounded-2xl md:rounded-3xl transition-all duration-300 relative select-none flex flex-col justify-between"
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="space-y-0.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-0.5 min-w-0">
                       <span className="text-[9px] font-mono font-semibold text-slate-500 tracking-wider">
                         {isFirst ? 'STASIUN UTAMA' : `PEMBANDING #${idx}`}
                       </span>
-                      <h4 className="text-sm md:text-base font-bold font-display text-slate-100 flex items-center gap-1">
-                        <MapPin size={13} className="text-sky-400 shrink-0" />
-                        <span className="truncate max-w-40 inline-block">{city.locationName}</span>
+                      <h4 className="text-xs md:text-base font-bold font-display text-slate-100 flex items-center gap-1 min-w-0">
+                        <MapPin size={12} className="text-sky-400 shrink-0" />
+                        <span className="truncate">{city.locationName}</span>
                       </h4>
                     </div>
                     <button
                       id={`btn-remove-city-${city.locationName.replace(/\s+/g, '-')}`}
-                      title="Hapus kota dari perbandingan"
+                      title="Hapus kota"
                       onClick={() => handleRemoveCity(city.locationName)}
                       disabled={comparedCities.length <= 1}
-                      className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 disabled:opacity-30 disabled:hover:text-slate-500 disabled:hover:bg-slate-900 transition-colors"
+                      className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 disabled:opacity-30 disabled:hover:text-slate-500 disabled:hover:bg-slate-900 transition-colors shrink-0 min-h-9 min-w-9 flex items-center justify-center"
                     >
                       <Trash2 size={13} />
                     </button>
                   </div>
 
-                  <div className="py-4 flex items-center gap-4 border-y border-slate-900/80 my-2">
-                    <div className="space-y-0.5 text-center px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-2xl shrink-0">
-                      <span className="text-[10px] text-slate-500 font-mono">INDEX AQI</span>
-                      <div className="text-2xl font-bold text-slate-100 font-mono leading-none mt-1">
+                  <div className="py-3 md:py-4 flex items-center gap-3 md:gap-4 border-y border-slate-900/80 my-2">
+                    <div className="space-y-0.5 text-center px-3 md:px-4 py-2 md:py-2.5 bg-slate-900 border border-slate-800 rounded-xl md:rounded-2xl shrink-0">
+                      <span className="text-[9px] md:text-[10px] text-slate-500 font-mono">AQI</span>
+                      <div className="text-xl md:text-2xl font-bold text-slate-100 font-mono leading-none mt-0.5 md:mt-1">
                         {city.aqi}
                       </div>
                     </div>
-                    <div className="space-y-1">
-                      <span className={`text-[9px] font-mono font-bold px-2.5 py-1 rounded-md border uppercase inline-block ${styles.bg}`}>
+                    <div className="space-y-1 min-w-0">
+                      <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border uppercase inline-block ${styles.bg}`}>
                         {city.status}
                       </span>
-                      <p className="text-[11px] text-slate-400 font-medium">
+                      <p className="text-[10px] md:text-[11px] text-slate-400 font-medium truncate">
                         PM2.5: <span className="font-mono">{city.components.pm2_5} μg/m³</span>
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 py-2">
-                    <div className="bg-slate-900/40 border border-slate-900 p-2 rounded-xl text-center space-y-0.5">
-                      <Thermometer size={12} className="mx-auto text-rose-400" />
-                      <span className="text-[8px] text-slate-500 font-mono">Suhu</span>
-                      <p className="text-[10px] font-semibold text-slate-200">
-                        {city.weather.temperature.toFixed(1)}°C
+                  <div className="grid grid-cols-3 gap-1.5 md:gap-2 py-2">
+                    <div className="bg-slate-900/40 border border-slate-900 p-1.5 md:p-2 rounded-lg md:rounded-xl text-center space-y-0.5">
+                      <Thermometer size={11} className="mx-auto text-rose-400" />
+                      <span className="text-[8px] text-slate-500 font-mono block">Suhu</span>
+                      <p className="text-[9px] md:text-[10px] font-semibold text-slate-200">
+                        {city.weather.temperature.toFixed(1)}°
                       </p>
                     </div>
-                    <div className="bg-slate-900/40 border border-slate-900 p-2 rounded-xl text-center space-y-0.5">
-                      <Droplets size={12} className="mx-auto text-sky-400" />
-                      <span className="text-[8px] text-slate-500 font-mono">Lembap</span>
-                      <p className="text-[10px] font-semibold text-slate-200">
+                    <div className="bg-slate-900/40 border border-slate-900 p-1.5 md:p-2 rounded-lg md:rounded-xl text-center space-y-0.5">
+                      <Droplets size={11} className="mx-auto text-sky-400" />
+                      <span className="text-[8px] text-slate-500 font-mono block">RH</span>
+                      <p className="text-[9px] md:text-[10px] font-semibold text-slate-200">
                         {city.weather.humidity}%
                       </p>
                     </div>
-                    <div className="bg-slate-900/40 border border-slate-900 p-2 rounded-xl text-center space-y-0.5">
-                      <Wind size={12} className="mx-auto text-emerald-400" />
-                      <span className="text-[8px] text-slate-500 font-mono">Angin</span>
-                      <p className="text-[10px] font-semibold text-slate-200">
-                        {city.weather.windSpeed.toFixed(1)} km/h
+                    <div className="bg-slate-900/40 border border-slate-900 p-1.5 md:p-2 rounded-lg md:rounded-xl text-center space-y-0.5">
+                      <Wind size={11} className="mx-auto text-emerald-400" />
+                      <span className="text-[8px] text-slate-500 font-mono block">Angin</span>
+                      <p className="text-[9px] md:text-[10px] font-semibold text-slate-200">
+                        {city.weather.windSpeed.toFixed(1)}
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-1.5 pt-2">
                     <div>
-                      <div className="flex justify-between text-[10px] text-slate-500 font-medium">
-                        <span>Ozon (O3 / ug/m3)</span>
+                      <div className="flex justify-between text-[9px] md:text-[10px] text-slate-500 font-medium">
+                        <span>Ozon (O3)</span>
                         <span className="font-mono text-slate-300">{city.components.o3}</span>
                       </div>
                       <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
@@ -374,8 +373,8 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                       </div>
                     </div>
                     <div>
-                      <div className="flex justify-between text-[10px] text-slate-500 font-medium">
-                        <span>Nitrogen Dioksida (NO2)</span>
+                      <div className="flex justify-between text-[9px] md:text-[10px] text-slate-500 font-medium">
+                        <span>NO2</span>
                         <span className="font-mono text-slate-300">{city.components.no2}</span>
                       </div>
                       <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
@@ -386,8 +385,8 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                       </div>
                     </div>
                     <div>
-                      <div className="flex justify-between text-[10px] text-slate-500 font-medium">
-                        <span>Karbon Monoksida (CO)</span>
+                      <div className="flex justify-between text-[9px] md:text-[10px] text-slate-500 font-medium">
+                        <span>CO</span>
                         <span className="font-mono text-slate-300">{city.components.co} ppm</span>
                       </div>
                       <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
@@ -399,9 +398,9 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-900 flex justify-between items-center bg-slate-900/30 px-3 py-2 rounded-xl">
-                    <span className="text-[10px] text-slate-500 font-mono">AirVista Health Score:</span>
-                    <span className="text-xs font-mono font-bold text-sky-400">
+                  <div className="mt-3 pt-2 md:pt-3 border-t border-slate-900 flex justify-between items-center bg-slate-900/30 px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl">
+                    <span className="text-[9px] md:text-[10px] text-slate-500 font-mono">Health Score:</span>
+                    <span className="text-[11px] md:text-xs font-mono font-bold text-sky-400">
                       {city.airVistaScore} / 100
                     </span>
                   </div>
@@ -410,15 +409,16 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
             })}
           </div>
 
-          <div className="bg-slate-950 border border-slate-900 p-6 rounded-3xl space-y-4">
+          {/* Recommendations */}
+          <div className="bg-slate-950 border border-slate-900 p-4 md:p-6 rounded-2xl md:rounded-3xl space-y-3 md:space-y-4">
             <div className="flex items-center gap-2">
-              <Sparkles size={18} className="text-sky-400" />
-              <h4 className="text-sm font-semibold font-display text-slate-200">
+              <Sparkles size={16} className="text-sky-400 md:w-4.5 md:h-4.5" />
+              <h4 className="text-xs md:text-sm font-semibold font-display text-slate-200">
                 Rekomendasi Kesehatan Multikota
               </h4>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 bg-slate-900/50 rounded-2xl border border-slate-800 text-slate-300 space-y-2 leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 text-[11px] md:text-xs">
+              <div className="p-3 md:p-4 bg-slate-900/50 rounded-xl md:rounded-2xl border border-slate-800 text-slate-300 space-y-2 leading-relaxed">
                 <h5 className="font-semibold text-slate-100 flex items-center gap-1 font-display">
                   🏢 Tips Ventilasi Ruangan
                 </h5>
@@ -431,23 +431,20 @@ export default function CityComparison({ activeData }: CityComparisonProps) {
                     ).toFixed(1)}
                     °C
                   </strong>
-                  . Untuk kota {mostPolluted.locationName} ({mostPolluted.aqi} AQI), disarankan menutup
-                  ventilasi luar selama jam puncak lalu lintas siang hari dan menyalakan pembersih
-                  filter udara HEPA guna membuang jelaga halus PM2.5.
+                  . Untuk kota {mostPolluted.locationName} ({mostPolluted.aqi} AQI), disarankan
+                  menutup ventilasi luar saat jam puncak dan menyalakan filter HEPA.
                 </p>
               </div>
-              <div className="p-4 bg-slate-900/50 rounded-2xl border border-slate-800 text-slate-300 space-y-2 leading-relaxed">
+              <div className="p-3 md:p-4 bg-slate-900/50 rounded-xl md:rounded-2xl border border-slate-800 text-slate-300 space-y-2 leading-relaxed">
                 <h5 className="font-semibold text-slate-100 flex items-center gap-1 font-display">
                   🏃 Pilihan Aktivitas Luar Ruang
                 </h5>
                 <p>
-                  Dengan tersedianya lokasi sebersih{' '}
+                  Aktivitas atletik paling direkomendasikan digelar di{' '}
                   <strong>
                     {cleanest.locationName} ({cleanest.aqi} AQI)
                   </strong>
-                  , aktivitas atletik seperti lari, bersepeda, atau sepak bola paling direkomendasikan
-                  digelar di sana. Hindari berolahraga lama di wilayah {mostPolluted.locationName} agar
-                  sirkulasi pernapasan tidak terbebani gas berbahaya.
+                  . Hindari berolahraga lama di {mostPolluted.locationName}.
                 </p>
               </div>
             </div>
