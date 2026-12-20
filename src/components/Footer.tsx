@@ -149,8 +149,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         {/* Bottom bar */}
         <div className="mt-4 pt-3 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-[10px] md:text-[11px] text-slate-600 font-mono flex items-center gap-1">
-            © {year} AirVista. Dibuat dengan
-            <Heart size={10} className="inline text-rose-500" /> di Indonesia.
+            © {year} AirVista. Dibuat dengan sepenuh hati di malam-malam panjang dengan banyak cangkir kopi ❤️.
           </p>
           <p className="text-[10px] md:text-[11px] text-slate-600 font-mono">
             Data estimasi • Bukan pengganti saran medis

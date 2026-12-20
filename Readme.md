@@ -575,6 +575,6 @@ Jika Anda memodifikasi atau mendistribusikan ulang AirVista, pastikan attributio
 <div align="center">
 
 **Monitoring kualitas udara dan cuaca Indonesia dalam satu platform.**  
-❤️ Crafted wholeheartedly over long nights and many cups of coffee.
+❤️ Dibuat dengan sepenuh hati di malam-malam panjang dengan banyak cangkir kopi.
 
 </div>
